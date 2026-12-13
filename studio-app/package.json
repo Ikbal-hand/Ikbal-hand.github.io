@@ -1,7 +1,7 @@
 {
   "name": "ikbal-portfolio-studio",
   "productName": "Ikbal Portfolio Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Local Keystatic CMS, SSH Git Publisher, and Gemini AI Agent for Muhamad Ikbal Handini's Portfolio",
   "homepage": "https://ikbal-hand.github.io",
   "author": "Muhamad Ikbal Handini <ikbalhand13@gmail.com>",

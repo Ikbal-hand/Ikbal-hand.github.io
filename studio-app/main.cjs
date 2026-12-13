@@ -61,6 +61,22 @@ function detectRepoRoot() {
   return '';
 }
 
+function getZoomFactor() {
+  const cfg = readConfig();
+  const z = typeof cfg.zoomFactor === 'number' ? cfg.zoomFactor : 1.0;
+  return Math.min(1.8, Math.max(0.6, Math.round(z * 100) / 100));
+}
+
+function applyZoom(factor) {
+  const clamped = Math.min(1.8, Math.max(0.6, Math.round(factor * 100) / 100));
+  writeConfig({ zoomFactor: clamped });
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.setZoomFactor(clamped);
+    mainWindow.webContents.send('studio:zoomChanged', Math.round(clamped * 100));
+  }
+  return Math.round(clamped * 100);
+}
+
 function getRepoRoot() {
   const root = detectRepoRoot();
   if (!root) {
@@ -259,6 +275,32 @@ function createWindow() {
 
   mainWindow = new BrowserWindow(winOpts);
   mainWindow.setMenuBarVisibility(false);
+
+  mainWindow.webContents.on('did-finish-load', () => {
+    const z = getZoomFactor();
+    mainWindow.webContents.setZoomFactor(z);
+    mainWindow.webContents.send('studio:zoomChanged', Math.round(z * 100));
+  });
+
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown') return;
+    if (!(input.control || input.meta)) return;
+
+    if (input.key === '+' || input.key === '=' || input.code === 'NumpadAdd') {
+      event.preventDefault();
+      applyZoom(getZoomFactor() + 0.1);
+    } else if (input.key === '-' || input.key === '_' || input.code === 'NumpadSubtract') {
+      event.preventDefault();
+      applyZoom(getZoomFactor() - 0.1);
+    } else if (input.key === '0' || input.code === 'Numpad0') {
+      event.preventDefault();
+      applyZoom(1.0);
+    } else if (input.key === '\\') {
+      event.preventDefault();
+      mainWindow.webContents.send('studio:toggleFocus');
+    }
+  });
+
   mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
 }
 
@@ -304,7 +346,36 @@ ipcMain.handle('studio:getStatus', async () => {
     sshPubPath: sshPaths.pubPath,
     hasGeminiKey: Boolean(getGeminiKey()),
     encryptionAvailable: safeStorage.isEncryptionAvailable(),
+    zoomPercent: Math.round(getZoomFactor() * 100),
   };
+});
+
+ipcMain.handle('studio:setZoom', async (_event, action) => {
+  const current = getZoomFactor();
+  if (action === 'in') return { zoomPercent: applyZoom(current + 0.1) };
+  if (action === 'out') return { zoomPercent: applyZoom(current - 0.1) };
+  return { zoomPercent: applyZoom(1.0) };
+});
+
+ipcMain.handle('studio:pull', async () => {
+  const repoRoot = getRepoRoot();
+  sendLog('[GIT] Pulling latest changes from origin/main...');
+  const res = await runExec('git', ['pull', '--rebase', '--autostash', 'origin', 'main'], repoRoot);
+  sendLog(res.exitCode === 0 ? `[OK] ${res.output || 'Already up to date.'}` : `[ERR] Pull failed:\n${res.output}`);
+  return res;
+});
+
+ipcMain.handle('studio:openFolder', async (_event, target) => {
+  const repoRoot = getRepoRoot();
+  let dir = repoRoot;
+  if (target === 'content') {
+    dir = path.join(repoRoot, 'src', 'content');
+  } else if (target === 'images') {
+    dir = path.join(repoRoot, 'public', 'images');
+  }
+  fs.mkdirSync(dir, { recursive: true });
+  await shell.openPath(dir);
+  return { ok: true, dir };
 });
 
 ipcMain.handle('studio:pickRepoFolder', async () => {
