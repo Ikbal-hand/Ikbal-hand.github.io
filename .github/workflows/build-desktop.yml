@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
@@ -40,6 +41,8 @@ jobs:
 
       - name: Package desktop app
         working-directory: studio-app
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npm run ${{ matrix.script }}
 
       - name: Upload installer artifact
@@ -47,3 +50,4 @@ jobs:
         with:
           name: ${{ matrix.artifact_name }}
           path: ${{ matrix.artifact_path }}
+          if-no-files-found: warn

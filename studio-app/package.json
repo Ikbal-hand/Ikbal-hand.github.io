@@ -3,7 +3,8 @@
   "productName": "Ikbal Portfolio Studio",
   "version": "1.0.0",
   "description": "Local Keystatic CMS, SSH Git Publisher, and Gemini AI Agent for Muhamad Ikbal Handini's Portfolio",
-  "author": "Muhamad Ikbal Handini",
+  "homepage": "https://ikbal-hand.github.io",
+  "author": "Muhamad Ikbal Handini <ikbalhand13@gmail.com>",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -46,6 +47,7 @@
     "linux": {
       "target": ["AppImage", "deb"],
       "category": "Development",
+      "maintainer": "Muhamad Ikbal Handini <ikbalhand13@gmail.com>",
       "icon": "build/icon.png"
     }
   }
