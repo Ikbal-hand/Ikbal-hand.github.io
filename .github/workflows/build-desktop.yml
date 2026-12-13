@@ -1,7 +1,18 @@
 name: Build Desktop Studio (Windows & Linux)
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (optional, e.g. v1.0.0; defaults to v1.0.<run_number>)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -11,16 +22,8 @@ jobs:
         include:
           - os: windows-latest
             script: dist:win
-            artifact_name: Ikbal-Portfolio-Studio-Windows
-            artifact_path: |
-              studio-app/release/*.exe
-              studio-app/release/win-unpacked/**
           - os: ubuntu-latest
             script: dist:linux
-            artifact_name: Ikbal-Portfolio-Studio-Linux
-            artifact_path: |
-              studio-app/release/*.AppImage
-              studio-app/release/*.deb
 
     runs-on: ${{ matrix.os }}
 
@@ -45,9 +48,61 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npm run ${{ matrix.script }}
 
-      - name: Upload installer artifact
+      - name: Upload Windows Installer (.exe)
+        if: matrix.os == 'windows-latest'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact_name }}
-          path: ${{ matrix.artifact_path }}
+          name: Ikbal-Portfolio-Studio-Windows-Installer
+          path: studio-app/release/*.exe
           if-no-files-found: warn
+
+      - name: Upload Linux AppImage
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ikbal-Portfolio-Studio-Linux-AppImage
+          path: studio-app/release/*.AppImage
+          if-no-files-found: warn
+
+      - name: Upload Linux Deb
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ikbal-Portfolio-Studio-Linux-Deb
+          path: studio-app/release/*.deb
+          if-no-files-found: warn
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built installers
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+              TAG="${{ github.ref_name }}"
+            else
+              TAG="v1.0.${{ github.run_number }}"
+            fi
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            gh release create "$TAG" release-assets/* \
+              --title "Ikbal Portfolio Studio $TAG" \
+              --notes "Cross-platform desktop app (Windows .exe installer, Linux .AppImage & .deb) for managing Keystatic CMS, SSH Git publishing, and Gemini 3.6 Flash AI drafts." \
+              --latest
+          fi
