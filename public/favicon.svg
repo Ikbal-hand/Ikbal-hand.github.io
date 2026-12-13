@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0D0D0F" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#232329" stroke-width="2" />
+  <!-- Geometric IH Monogram -->
+  <path d="M16 18H23V46H16V18Z" fill="#FAFAFA" />
+  <path d="M29 18H36V29H42V18H49V46H42V35H36V46H29V18Z" fill="#FAFAFA" />
+  <!-- Signature Crimson Accent -->
+  <rect x="46" y="12" width="7" height="7" rx="1.5" fill="#E11D2E" />
+</svg>

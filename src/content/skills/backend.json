@@ -1,0 +1,13 @@
+{
+  "category": "Backend & APIs",
+  "description": "Multi-tenant SaaS backends, RESTful services, authentication, and payment webhooks.",
+  "order": 3,
+  "items": [
+    { "name": "Node.js", "level": "Core" },
+    { "name": "Express.js", "level": "Core" },
+    { "name": "Laravel 11", "level": "Core" },
+    { "name": "RESTful API", "level": "Core" },
+    { "name": "Midtrans Integration", "level": "Proficient" },
+    { "name": "WhatsApp API", "level": "Proficient" }
+  ]
+}

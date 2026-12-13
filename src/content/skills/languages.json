@@ -1,0 +1,13 @@
+{
+  "category": "Languages & Core",
+  "description": "Primary programming languages used across web, mobile, and backend systems.",
+  "order": 1,
+  "items": [
+    { "name": "JavaScript (ES6+)", "level": "Core" },
+    { "name": "PHP", "level": "Core" },
+    { "name": "TypeScript", "level": "Proficient" },
+    { "name": "Kotlin", "level": "Proficient" },
+    { "name": "Java", "level": "Proficient" },
+    { "name": "SQL", "level": "Core" }
+  ]
+}

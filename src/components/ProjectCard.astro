@@ -1,0 +1,128 @@
+---
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Metric {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  slug: string;
+  title: string;
+  tagline: string;
+  category: string;
+  status: string;
+  period: string;
+  coverImage?: string | null;
+  metrics: readonly Metric[];
+  techStack: readonly string[];
+  featuredWide?: boolean;
+}
+
+const {
+  slug,
+  title,
+  tagline,
+  category,
+  status,
+  period,
+  coverImage,
+  metrics,
+  techStack,
+  featuredWide = false,
+} = Astro.props;
+
+const statusColors: Record<string, string> = {
+  Production: 'border-[#E11D2E]/40 bg-[#E11D2E]/10 text-[#E11D2E]',
+  Active: 'border-red-400/30 bg-red-500/10 text-red-600 dark:text-red-300',
+  Completed: 'border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300',
+  Research: 'border-[#E11D2E]/40 bg-[#E11D2E]/15 text-[#E11D2E]',
+};
+---
+
+<article
+  data-project-card
+  data-category={category}
+  class={`group relative overflow-hidden rounded-xl border border-zinc-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#E11D2E]/70 hover:shadow-lg hover:shadow-red-600/10 dark:border-zinc-800 dark:bg-[#141417] ${
+    featuredWide ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : 'flex flex-col'
+  }`}
+>
+  <a
+    href={`/projects/${slug}`}
+    class={featuredWide ? 'block lg:col-span-6 lg:border-r lg:border-zinc-200 dark:lg:border-zinc-800' : 'block'}
+  >
+    <ProjectVisual
+      coverImage={coverImage}
+      category={category}
+      title={title}
+      fillHeight={featuredWide}
+    />
+  </a>
+
+  <div class={`flex flex-1 flex-col p-5 sm:p-6 ${featuredWide ? 'lg:col-span-6 lg:justify-between' : ''}`}>
+    <div>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span
+          class={`inline-flex items-center rounded-sm border px-2 py-0.5 font-mono text-[11px] font-medium ${statusColors[status] ?? statusColors.Completed}`}
+        >
+          {status}
+        </span>
+        <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">{period}</span>
+      </div>
+
+      <a href={`/projects/${slug}`} class="group-hover:text-[#E11D2E]">
+        <h3 class="font-display text-lg font-bold text-zinc-900 transition-colors sm:text-xl dark:text-zinc-50">
+          {title}
+        </h3>
+      </a>
+
+      <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {tagline}
+      </p>
+    </div>
+
+    <div>
+      {
+        metrics.length > 0 && (
+          <div class="mt-4 grid grid-cols-3 gap-2 border-y border-zinc-100 py-3 dark:border-zinc-800/80">
+            {metrics.slice(0, 3).map((m) => (
+              <div>
+                <div class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                  {m.value}
+                </div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400">{m.label}</div>
+              </div>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {
+          techStack.slice(0, 5).map((tech) => (
+            <span class="rounded-sm border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-[#0D0D0F] dark:text-zinc-300">
+              {tech}
+            </span>
+          ))
+        }
+        {
+          techStack.length > 5 && (
+            <span class="rounded-sm px-1.5 py-0.5 font-mono text-[11px] text-zinc-500">
+              +{techStack.length - 5}
+            </span>
+          )
+        }
+      </div>
+
+      <div class="mt-5 flex items-center justify-between pt-1">
+        <a
+          href={`/projects/${slug}`}
+          class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#E11D2E] uppercase transition hover:gap-2.5"
+        >
+          <span data-i18n="projects.readCase">Read Case Study</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

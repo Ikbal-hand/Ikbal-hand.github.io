@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { getProjects, getProjectBySlug } from '../../lib/cms';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const [project, allProjects] = await Promise.all([getProjectBySlug(slug!), getProjects()]);
+
+if (!project) {
+  return Astro.redirect('/projects');
+}
+
+const currentIdx = allProjects.findIndex((p) => p.slug === project.slug);
+const prevProject = currentIdx > 0 ? allProjects[currentIdx - 1] : null;
+const nextProject = currentIdx >= 0 && currentIdx < allProjects.length - 1 ? allProjects[currentIdx + 1] : null;
+
+const projectJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.title,
+  description: project.tagline,
+  author: {
+    '@type': 'Person',
+    name: 'Muhamad Ikbal Handini',
+  },
+  keywords: project.techStack.join(', '),
+};
+---
+
+<Layout
+  title={`${project.title} — Case Study`}
+  description={project.tagline}
+  ogType="article"
+  ogImage={project.coverImage}
+  jsonLd={projectJsonLd}
+>
+  <article class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 transition hover:text-red-600 dark:text-zinc-400 dark:hover:text-red-400"
+      >
+        ← Back to Projects
+      </a>
+
+      <div class="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs">
+        <span class="rounded-md border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 font-semibold text-red-600 dark:text-red-400">
+          {project.status}
+        </span>
+        <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 uppercase text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          {project.category}
+        </span>
+        <span class="text-zinc-500 dark:text-zinc-400">{project.period}</span>
+      </div>
+
+      <h1 class="mt-4 font-display text-3xl font-bold text-zinc-950 sm:text-4xl dark:text-white">
+        {project.title}
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
+        {project.tagline}
+      </p>
+
+      <div class="mt-6 grid gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div>
+          <div class="font-mono text-[11px] text-zinc-500 uppercase">Role</div>
+          <div class="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{project.role}</div>
+        </div>
+        <div>
+          <div class="font-mono text-[11px] text-zinc-500 uppercase">Client / Context</div>
+          <div class="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{project.client}</div>
+        </div>
+        <div>
+          <div class="font-mono text-[11px] text-zinc-500 uppercase">Links</div>
+          <div class="mt-1 flex flex-wrap gap-3 text-sm font-semibold">
+            {
+              project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-red-600 hover:underline dark:text-red-400"
+                >
+                  Live Demo ↗
+                </a>
+              ) : null
+            }
+            {
+              project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-red-600 hover:underline dark:text-red-400"
+                >
+                  GitHub ↗
+                </a>
+              ) : null
+            }
+            {!project.liveUrl && !project.repoUrl && <span class="text-zinc-500">Private / Internal</span>}
+          </div>
+        </div>
+      </div>
+
+      {
+        project.metrics.length > 0 && (
+          <div class="mt-5 grid gap-3 sm:grid-cols-3">
+            {project.metrics.map((m) => (
+              <div class="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <div class="font-display text-xl font-bold text-red-600 dark:text-red-400">
+                  {m.value}
+                </div>
+                <div class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">{m.label}</div>
+              </div>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
+        <ProjectVisual
+          coverImage={project.coverImage}
+          category={project.category}
+          title={project.title}
+        />
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-1.5">
+        {
+          project.techStack.map((tech) => (
+            <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+              {tech}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="prose-content mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800" set:html={project.html} />
+
+      <nav class="mt-14 grid gap-4 border-t border-zinc-200 pt-8 sm:grid-cols-2 dark:border-zinc-800">
+        {
+          prevProject ? (
+            <a
+              href={`/projects/${prevProject.slug}`}
+              class="rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-red-500/40 dark:border-zinc-800 dark:bg-zinc-900/60"
+            >
+              <div class="font-mono text-xs text-zinc-500">← Previous Project</div>
+              <div class="mt-1 font-display text-base font-bold text-zinc-900 dark:text-white">
+                {prevProject.title}
+              </div>
+            </a>
+          ) : (
+            <div />
+          )
+        }
+        {
+          nextProject && (
+            <a
+              href={`/projects/${nextProject.slug}`}
+              class="rounded-2xl border border-zinc-200 bg-white p-5 text-right transition hover:border-red-500/40 dark:border-zinc-800 dark:bg-zinc-900/60"
+            >
+              <div class="font-mono text-xs text-zinc-500">Next Project →</div>
+              <div class="mt-1 font-display text-base font-bold text-zinc-900 dark:text-white">
+                {nextProject.title}
+              </div>
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+</Layout>

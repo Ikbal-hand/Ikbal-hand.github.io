@@ -1,0 +1,61 @@
+{
+  "fullName": "Muhamad Ikbal Handini",
+  "shortName": "Ikbal Handini",
+  "brandHandle": "IKBAL",
+  "headline": "FULLSTACK DEVELOPER SOFTWARE ENGINEER & FREELANCER",
+  "tagline": "Cybersecurity Enthusiast",
+  "summary": "Informatics graduate and Full Stack Developer experienced in designing end-to-end multi-tenant Software as a Service (SaaS) ecosystems. Proficient in JavaScript (React, Node.js), PHP (Laravel), Java, and Kotlin (Android), paired with hands-on cybersecurity competence (OWASP WSTG / VAPT) and technical team leadership.",
+  "aboutExtended": "From founding LazeePOS—a 16-module multi-tenant POS SaaS with Midtrans billing—to migrating multi-branch ERP workflows and conducting grey-box OWASP penetration tests on live university infrastructure, I focus on engineering software that is fast, resilient, and measurably impactful.",
+  "avatar": "/images/profile/ikbal-portrait.png",
+  "location": "Tasikmalaya, West Java, Indonesia",
+  "email": "ikbalhand13@gmail.com",
+  "phone": "+62 812-2317-3374",
+  "whatsappUrl": "https://wa.me/6281223173374",
+  "resumeUrl": "",
+  "availabilityStatus": "open",
+  "availabilityText": "Open to Full-Stack, SaaS Engineering & Security-Focused Roles",
+  "highlights": [
+    {
+      "value": "16",
+      "label": "SaaS POS Modules",
+      "sublabel": "LazeePOS multi-tenant roadmap"
+    },
+    {
+      "value": "30%",
+      "label": "Faster Admin Flow",
+      "sublabel": "Multi-branch ERP & invoicing"
+    },
+    {
+      "value": "6 / 8",
+      "label": "VAPT Findings",
+      "sublabel": "OWASP WSTG v4.2 validated"
+    },
+    {
+      "value": "3.70",
+      "label": "Informatics GPA",
+      "sublabel": "STT Cipasung (2022–2026)"
+    }
+  ],
+  "socials": [
+    {
+      "platform": "github",
+      "label": "GitHub (Ikbal-hand)",
+      "url": "https://github.com/Ikbal-hand"
+    },
+    {
+      "platform": "github",
+      "label": "GitHub (ball-hand)",
+      "url": "https://github.com/ball-hand"
+    },
+    {
+      "platform": "email",
+      "label": "Email",
+      "url": "mailto:ikbalhand13@gmail.com"
+    },
+    {
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "url": "https://wa.me/6281223173374"
+    }
+  ]
+}

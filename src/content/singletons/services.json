@@ -1,0 +1,46 @@
+{
+  "heading": "Engineering Capabilities",
+  "subheading": "End-to-end product execution from database isolation and API design to responsive interfaces, mobile clients, and security hardening.",
+  "items": [
+    {
+      "title": "Multi-Tenant SaaS Architecture",
+      "tag": "SaaS & Billing",
+      "description": "Designing isolated multi-tenant platforms with per-tenant subdomains, automated onboarding, subscription billing (Midtrans QRIS / Virtual Account), and modular roadmaps.",
+      "deliverables": [
+        "Tenant data isolation & subdomain routing",
+        "Automated subscription & payment webhook flows",
+        "Role-based access control (RBAC) across tenant tiers"
+      ]
+    },
+    {
+      "title": "Full-Stack Web & ERP Systems",
+      "tag": "React · Node.js · Laravel",
+      "description": "Building high-throughput operational dashboards, invoicing systems, and campus/school platforms—including migrating legacy prototypes into scalable web applications.",
+      "deliverables": [
+        "RESTful APIs with Express.js or Laravel 11 + Inertia.js",
+        "Relational & NoSQL modeling (MySQL, PostgreSQL, Redis)",
+        "Dockerized deployments with Nginx reverse proxy"
+      ]
+    },
+    {
+      "title": "Native Android Development",
+      "tag": "Kotlin · Jetpack Compose",
+      "description": "Crafting clean MVVM Android applications for field finance, multi-branch operations, automated PDF report generation, and WhatsApp API integrations.",
+      "deliverables": [
+        "Jetpack Compose UI with MVVM state management",
+        "On-device / API-driven PDF & payslip distribution",
+        "Seamless sync with backend REST services"
+      ]
+    },
+    {
+      "title": "Web Security Assessment (VAPT)",
+      "tag": "OWASP WSTG · CVSS v3.1",
+      "description": "Grey-box vulnerability assessments and penetration testing in isolated Docker replicas with non-destructive validation and actionable remediation plans.",
+      "deliverables": [
+        "OWASP WSTG v4.2 test coverage & CVSS v3.1 scoring",
+        "Exploit chain validation (XSS, session & auth flaws)",
+        "Code-level output-encoding fixes & server hardening"
+      ]
+    }
+  ]
+}

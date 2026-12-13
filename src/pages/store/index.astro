@@ -1,0 +1,148 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StoreCard from '../../components/StoreCard.astro';
+import { getCatalogItems, getProfile } from '../../lib/cms';
+
+const [items, profile] = await Promise.all([getCatalogItems(), getProfile()]);
+
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'product', label: 'Produk / Barang' },
+  { id: 'service', label: 'Jasa' },
+];
+---
+
+<Layout
+  title="Store — Products & Services | Muhamad Ikbal Handini"
+  description="Katalog produk digital, langganan SaaS, dan jasa pembuatan website, aplikasi, serta audit keamanan oleh Muhamad Ikbal Handini."
+>
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <a
+        href="/"
+        data-i18n="common.backHome"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 transition hover:text-[#E11D2E] dark:text-zinc-400"
+      >
+        ← Back to Home
+      </a>
+
+      <div class="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <span data-i18n="store.eyebrow" class="font-mono text-xs font-semibold tracking-[0.18em] text-[#E11D2E] uppercase">
+            STORE // CATALOG
+          </span>
+          <h1 data-i18n="store.heading" class="mt-2 font-condensed text-4xl font-extrabold tracking-tight uppercase text-zinc-950 sm:text-5xl dark:text-white">
+            Products & Engineering Services
+          </h1>
+          <p data-i18n="store.sub" class="mt-2 text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
+            Pilih produk siap pakai atau layanan custom yang sesuai dengan kebutuhan bisnismu.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          {
+            filters.map((f) => (
+              <button
+                type="button"
+                data-store-filter={f.id}
+                class={`rounded-sm border px-3 py-1.5 font-mono text-xs font-medium transition ${
+                  f.id === 'all'
+                    ? 'border-[#E11D2E]/50 bg-[#E11D2E]/15 text-[#E11D2E]'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#141417] dark:text-zinc-400'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          items.map((item) => (
+            <StoreCard
+              slug={item.slug}
+              title={item.title}
+              kind={item.kind}
+              tagline={item.tagline}
+              price={item.price}
+              priceNote={item.priceNote}
+              badge={item.badge}
+              available={item.available}
+              coverImage={item.coverImage}
+              features={item.features}
+              ctaLabel={item.ctaLabel}
+              orderUrl={item.orderUrl}
+              whatsappBaseUrl={profile.whatsappUrl}
+            />
+          ))
+        }
+      </div>
+
+      <div
+        data-empty-store
+        data-i18n="store.empty"
+        class="mt-8 hidden rounded-xl border border-dashed border-zinc-300 bg-white/60 p-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:bg-[#141417]/60 dark:text-zinc-400"
+      >
+        Belum ada item di kategori ini — tambahkan melalui Keystatic CMS.
+      </div>
+
+      <div class="mt-14 rounded-2xl border border-zinc-200 bg-white p-7 sm:flex sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-[#141417]">
+        <div>
+          <h2 data-i18n="store.customTitle" class="font-display text-lg font-bold text-zinc-950 dark:text-white">
+            Butuh Penawaran atau Paket Custom?
+          </h2>
+          <p data-i18n="store.customSub" class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Diskusikan kebutuhan proyekmu langsung lewat WhatsApp atau email.
+          </p>
+        </div>
+        <a
+          href={`${profile.whatsappUrl}?text=${encodeURIComponent('Halo Ikbal, saya ingin diskusi paket/penawaran custom.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-sm bg-[#E11D2E] px-5 py-3 font-mono text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#F42638] sm:mt-0"
+        >
+          Chat WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  const storeBtns = document.querySelectorAll('[data-store-filter]');
+  const storeCards = document.querySelectorAll('[data-store-card]');
+  const emptyStore = document.querySelector('[data-empty-store]');
+
+  storeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-store-filter');
+
+      storeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-[#E11D2E]/50', active);
+        b.classList.toggle('bg-[#E11D2E]/15', active);
+        b.classList.toggle('text-[#E11D2E]', active);
+        b.classList.toggle('border-zinc-200', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-zinc-600', !active);
+        b.classList.toggle('dark:border-zinc-800', !active);
+        b.classList.toggle('dark:bg-[#141417]', !active);
+        b.classList.toggle('dark:text-zinc-400', !active);
+      });
+
+      let visibleCount = 0;
+      storeCards.forEach((card) => {
+        const kind = card.getAttribute('data-kind');
+        const show = selected === 'all' || kind === selected;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      if (emptyStore) {
+        emptyStore.classList.toggle('hidden', visibleCount > 0);
+      }
+    });
+  });
+</script>

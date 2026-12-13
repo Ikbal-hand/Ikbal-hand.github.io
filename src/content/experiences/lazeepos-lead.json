@@ -1,0 +1,25 @@
+{
+  "role": "Creator & Lead Full Stack Engineer",
+  "company": "LazeePOS",
+  "location": "Tasikmalaya, Indonesia",
+  "period": "Jun 2026 – Present",
+  "employmentType": "Founder",
+  "current": true,
+  "order": 1,
+  "summary": "Founded and engineered a multi-tenant Point of Sale (POS) SaaS platform from ideation through production for restaurants and retail businesses.",
+  "achievements": [
+    "Designed a multi-tenant SaaS architecture with strict tenant data isolation, unique per-store subdomains, and automated store landing pages.",
+    "Integrated self-service subscription billing directly with Midtrans (QRIS and Virtual Account).",
+    "Defined and executed a 16-module product roadmap including a Kitchen Display System (KDS), QR Code self-ordering, and drag-and-drop table layout management."
+  ],
+  "techStack": [
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Redis",
+    "Midtrans",
+    "Docker",
+    "Nginx"
+  ]
+}

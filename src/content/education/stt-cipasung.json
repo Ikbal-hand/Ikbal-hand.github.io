@@ -1,0 +1,13 @@
+{
+  "institution": "Sekolah Tinggi Teknologi Cipasung",
+  "degree": "Bachelor's Degree (S1)",
+  "field": "Informatics",
+  "period": "2022 – 2026",
+  "gpa": "3.70 / 4.00",
+  "order": 1,
+  "highlights": [
+    "Final Thesis: Grey-box Vulnerability Assessment and Penetration Testing (VAPT) on journal.sttcipasung.ac.id using the OWASP WSTG v4.2 framework.",
+    "Capstone ML Project: Built a Convolutional Neural Network (CNN) model classifying 6 types of skin disease with 65–80% accuracy.",
+    "Served as Vice Chair 1 of the Informatics Student Association (Himpunan Mahasiswa Informatika) starting May 2025."
+  ]
+}

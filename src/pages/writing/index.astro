@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts } from '../../lib/cms';
+
+const posts = await getPosts();
+const categories = ['All', ...new Set(posts.map((p) => p.category))];
+---
+
+<Layout title="Writing — Muhamad Ikbal Handini">
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <a
+        href="/"
+        data-i18n="common.backHome"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 transition hover:text-red-600 dark:text-zinc-400 dark:hover:text-red-400"
+      >
+        ← Back to Home
+      </a>
+
+      <h1 data-i18n="writing.pageTitle" class="mt-6 font-display text-3xl font-bold text-zinc-950 sm:text-4xl dark:text-white">
+        Engineering Notes & Writing
+      </h1>
+      <p data-i18n="writing.pageSub" class="mt-2 text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
+        Architecture notes on multi-tenant SaaS, full-stack migrations, and OWASP application security.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-1.5">
+        {
+          categories.map((cat) => (
+            <button
+              type="button"
+              data-post-filter={cat}
+              class={`rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition ${
+                cat === 'All'
+                  ? 'border-red-500/40 bg-red-500/15 text-red-700 dark:text-red-300'
+                  : 'border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
+              }`}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 space-y-5">
+        {
+          posts.map((post) => (
+            <a
+              href={`/writing/${post.slug}`}
+              data-post-card
+              data-post-category={post.category}
+              class="group block rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-red-500/40 dark:border-zinc-800 dark:bg-zinc-900/60"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                <span class="text-red-600 dark:text-red-400">{post.category}</span>
+                <span>
+                  {post.publishedDate} · {post.readingTime}
+                </span>
+              </div>
+              <h2 class="mt-2 font-display text-xl font-bold text-zinc-950 transition-colors group-hover:text-red-600 dark:text-white dark:group-hover:text-red-400">
+                {post.title}
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {post.excerpt}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  const btns = document.querySelectorAll('[data-post-filter]');
+  const cards = document.querySelectorAll('[data-post-card]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-post-filter');
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-red-500/40', active);
+        b.classList.toggle('bg-red-500/15', active);
+        b.classList.toggle('text-red-700', active);
+        b.classList.toggle('dark:text-red-300', active);
+        b.classList.toggle('border-zinc-200', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-zinc-600', !active);
+        b.classList.toggle('dark:border-zinc-800', !active);
+        b.classList.toggle('dark:bg-zinc-900', !active);
+        b.classList.toggle('dark:text-zinc-400', !active);
+      });
+      cards.forEach((card) => {
+        const c = card.getAttribute('data-post-category');
+        card.classList.toggle('hidden', cat !== 'All' && c !== cat);
+      });
+    });
+  });
+</script>

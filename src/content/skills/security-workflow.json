@@ -1,0 +1,13 @@
+{
+  "category": "Security & Workflow",
+  "description": "Penetration testing methodology, API testing, design tooling, and engineering workflow.",
+  "order": 6,
+  "items": [
+    { "name": "VAPT / OWASP WSTG v4.2", "level": "Proficient" },
+    { "name": "CVSS v3.1 Risk Scoring", "level": "Proficient" },
+    { "name": "Postman", "level": "Core" },
+    { "name": "Figma", "level": "Proficient" },
+    { "name": "Obsidian (PKM)", "level": "Core" },
+    { "name": "Technical Leadership", "level": "Proficient" }
+  ]
+}

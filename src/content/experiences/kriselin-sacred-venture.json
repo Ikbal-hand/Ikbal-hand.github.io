@@ -1,0 +1,23 @@
+{
+  "role": "Full Stack Developer",
+  "company": "CV. Kriselin Sacred Venture",
+  "location": "Tasikmalaya, Indonesia",
+  "period": "Jun 2026 – Sep 2026",
+  "employmentType": "Contract",
+  "current": false,
+  "order": 2,
+  "summary": "Developed an integrated multi-tenant campus ecosystem on a Laravel 11 SaaS platform and modernized the frontend architecture.",
+  "achievements": [
+    "Collaborated with 2 other developers to refactor and migrate the academic dashboard frontend from native Laravel views to Inertia.js for faster user interactions.",
+    "Built core academic modules covering Faculty, Study Program, Room management, and lecture scheduling.",
+    "Engineered automated course-plan (KRS) approval workflows connecting student submissions with Academic Advisors (DPA) and integrated per-session QR Code attendance with selfie verification and tenant lateness rules."
+  ],
+  "techStack": [
+    "Laravel 11",
+    "PHP",
+    "Inertia.js",
+    "React.js",
+    "Tailwind CSS",
+    "MySQL"
+  ]
+}

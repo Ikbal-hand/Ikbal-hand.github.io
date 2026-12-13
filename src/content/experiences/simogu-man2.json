@@ -1,0 +1,22 @@
+{
+  "role": "Fullstack Developer — SIMOGU",
+  "company": "MAN 2 Tasikmalaya",
+  "location": "Tasikmalaya, Indonesia",
+  "period": "Jun 2025 – Sep 2025",
+  "employmentType": "Internship",
+  "current": false,
+  "order": 4,
+  "summary": "Managed the full software lifecycle of SIMOGU, a teacher-monitoring web application, from architecture through production launch.",
+  "achievements": [
+    "Implemented role-based access control (RBAC) spanning 3 distinct user levels for school administrators, supervisors, and teachers.",
+    "Built an Express.js RESTful API and a responsive React.js interface for class records, lesson schedules, and teacher assignments."
+  ],
+  "techStack": [
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "RESTful API",
+    "MySQL",
+    "Tailwind CSS"
+  ]
+}

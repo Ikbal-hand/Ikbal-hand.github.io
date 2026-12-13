@@ -1,0 +1,13 @@
+{
+  "category": "Frontend Engineering",
+  "description": "Modern reactive interfaces, hybrid SSR/SPA bridges, and utility-first design systems.",
+  "order": 2,
+  "items": [
+    { "name": "React.js (React 19)", "level": "Core" },
+    { "name": "Tailwind CSS", "level": "Core" },
+    { "name": "Inertia.js", "level": "Core" },
+    { "name": "Vite", "level": "Core" },
+    { "name": "Astro", "level": "Proficient" },
+    { "name": "Livewire 3 / Volt", "level": "Familiar" }
+  ]
+}

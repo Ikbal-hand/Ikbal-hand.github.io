@@ -1,0 +1,98 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface ResearchItem {
+  slug: string;
+  title: string;
+  subtitle: string;
+  coAuthors: string;
+  targetSystem: string;
+  methodology: string;
+  date: string;
+  stats: readonly Stat[];
+  tags: readonly string[];
+}
+
+interface Props {
+  research: ResearchItem;
+}
+
+const { research } = Astro.props;
+---
+
+<section id="research" class="border-b border-zinc-200/80 py-16 sm:py-20 dark:border-zinc-800/80">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="relative overflow-hidden rounded-2xl border border-[#E11D2E]/35 bg-[#0D0D0F] p-7 text-zinc-100 shadow-xl sm:p-10">
+      <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#E11D2E]/20 blur-3xl"></div>
+
+      <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-sm border border-[#E11D2E]/40 bg-[#E11D2E]/10 px-3 py-1 font-mono text-xs font-semibold text-[#E11D2E]">
+            <span data-i18n="research.eyebrow">03 // SECURITY RESEARCH & THESIS</span>
+            <span>·</span>
+            <span>{research.date}</span>
+          </div>
+
+          <h2 class="mt-4 font-condensed text-3xl font-extrabold tracking-tight uppercase text-white sm:text-4xl">
+            {research.title}
+          </h2>
+
+          <p class="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+            {research.subtitle}
+          </p>
+
+          <dl class="mt-5 space-y-1.5 font-mono text-xs text-zinc-400">
+            <div>
+              <dt class="inline text-zinc-500">Target:</dt>{' '}
+              <dd class="inline text-zinc-200">{research.targetSystem}</dd>
+            </div>
+            <div>
+              <dt class="inline text-zinc-500">Methodology:</dt>{' '}
+              <dd class="inline text-zinc-200">{research.methodology}</dd>
+            </div>
+            <div>
+              <dt class="inline text-zinc-500">Authors:</dt>{' '}
+              <dd class="inline text-zinc-200">{research.coAuthors}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            {
+              research.tags.map((tag) => (
+                <span class="rounded-sm border border-zinc-800 bg-[#141417] px-2.5 py-1 font-mono text-[11px] text-zinc-300">
+                  {tag}
+                </span>
+              ))
+            }
+          </div>
+
+          <div class="mt-7">
+            <a
+              href={`/research/${research.slug}`}
+              data-i18n="research.cta"
+              class="inline-flex items-center gap-2 rounded-sm bg-[#E11D2E] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#F42638]"
+            >
+              Read Full VAPT Report →
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 lg:col-span-5">
+          {
+            research.stats.map((stat) => (
+              <div class="rounded-xl border border-zinc-800 bg-[#141417] p-4 sm:p-5">
+                <div class="font-condensed text-2xl font-extrabold text-[#E11D2E] sm:text-3xl">
+                  {stat.value}
+                </div>
+                <div class="mt-1 text-xs leading-snug text-zinc-400">{stat.label}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+---
+interface Highlight {
+  value: string;
+  label: string;
+  sublabel: string;
+}
+
+interface Social {
+  platform: string;
+  label: string;
+  url: string;
+}
+
+interface Props {
+  summary: string;
+  aboutExtended: string;
+  location: string;
+  email: string;
+  highlights: readonly Highlight[];
+  socials: readonly Social[];
+}
+
+const { summary, aboutExtended, location, email, highlights, socials } = Astro.props;
+const primaryGithub = socials.find((s) => s.platform === 'github');
+---
+
+<section id="about" class="border-b border-zinc-200/80 py-16 sm:py-20 dark:border-zinc-800/80">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <!-- Left: Executive Bio + Actions -->
+      <div class="lg:col-span-7">
+        <div
+          data-i18n="about.eyebrow"
+          class="font-mono text-xs font-semibold tracking-[0.18em] text-[#E11D2E] uppercase"
+        >
+          00 // ABOUT
+        </div>
+        <h2
+          data-i18n="about.heading"
+          class="mt-2 font-condensed text-3xl font-extrabold tracking-tight uppercase text-zinc-950 sm:text-4xl dark:text-white"
+        >
+          Engineering Scalable SaaS & Resilient Systems
+        </h2>
+
+        <p data-i18n="about.summary" class="mt-4 text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
+          {summary}
+        </p>
+        {
+          aboutExtended && (
+            <p data-i18n="about.extended" class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {aboutExtended}
+            </p>
+          )
+        }
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            data-i18n="about.ctaWorks"
+            class="inline-flex items-center gap-2 rounded-sm bg-[#E11D2E] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#F42638]"
+          >
+            Explore Works →
+          </a>
+          <a
+            href={`mailto:${email}`}
+            data-i18n="about.ctaContact"
+            class="inline-flex items-center gap-2 rounded-sm border border-zinc-300 bg-white px-5 py-2.5 text-xs font-semibold tracking-wider text-zinc-800 uppercase transition hover:border-[#E11D2E] dark:border-zinc-700 dark:bg-[#141417] dark:text-zinc-100"
+          >
+            Contact Me
+          </a>
+          {
+            primaryGithub && (
+              <a
+                href={primaryGithub.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-sm border border-zinc-200 px-3.5 py-2.5 font-mono text-xs text-zinc-600 transition hover:border-[#E11D2E]/50 hover:text-[#E11D2E] dark:border-zinc-800 dark:text-zinc-400"
+              >
+                github.com/Ikbal-hand ↗
+              </a>
+            )
+          }
+        </div>
+
+        <div class="mt-4 font-mono text-[11px] text-zinc-500">
+          <span data-i18n="about.basedIn">Based in</span> {location}
+        </div>
+      </div>
+
+      <!-- Right: 2x2 Architectural Metric Grid -->
+      <div class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-800">
+        {
+          highlights.map((item) => (
+            <div class="bg-white p-5 sm:p-6 dark:bg-[#141417]">
+              <div class="font-condensed text-3xl font-extrabold text-zinc-950 sm:text-4xl dark:text-white">
+                {item.value}
+              </div>
+              <div class="mt-1 font-mono text-xs font-semibold text-[#E11D2E]">{item.label}</div>
+              <div class="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">{item.sublabel}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

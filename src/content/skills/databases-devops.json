@@ -1,0 +1,15 @@
+{
+  "category": "Databases & DevOps",
+  "description": "Data modeling, ORM layers, caching, containerization, and production reverse proxies.",
+  "order": 5,
+  "items": [
+    { "name": "MySQL 8", "level": "Core" },
+    { "name": "PostgreSQL", "level": "Core" },
+    { "name": "MongoDB", "level": "Proficient" },
+    { "name": "Redis", "level": "Proficient" },
+    { "name": "Prisma ORM", "level": "Proficient" },
+    { "name": "Docker (Compose)", "level": "Core" },
+    { "name": "Nginx", "level": "Proficient" },
+    { "name": "Git", "level": "Core" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "category": "Mobile & Machine Learning",
+  "description": "Native Android engineering and applied deep learning classification models.",
+  "order": 4,
+  "items": [
+    { "name": "Android (Jetpack Compose)", "level": "Proficient" },
+    { "name": "MVVM Architecture", "level": "Proficient" },
+    { "name": "Convolutional Neural Networks (CNN)", "level": "Familiar" },
+    { "name": "AppSheet", "level": "Proficient" }
+  ]
+}

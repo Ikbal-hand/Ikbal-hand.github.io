@@ -1,0 +1,16 @@
+{
+  "siteTitle": "Muhamad Ikbal Handini — Full Stack Developer & SaaS Architect",
+  "siteDescription": "Portfolio of Muhamad Ikbal Handini: Multi-tenant SaaS platforms, full-stack web & Android engineering, and OWASP WSTG security assessments.",
+  "siteUrl": "https://ikbal-hand.github.io",
+  "keywords": "Muhamad Ikbal Handini, Full Stack Developer, Software Engineer, Freelancer, Multi-Tenant SaaS, React, Node.js, Laravel, Kotlin Android, Cybersecurity, VAPT, OWASP WSTG, Tasikmalaya",
+  "ogImage": "/images/seo/og-cover.png",
+  "footerNote": "Engineered with Astro + Keystatic Git-based CMS. Content managed cleanly in Markdown & JSON.",
+  "showProjects": true,
+  "showStore": true,
+  "showExperience": true,
+  "showResearch": true,
+  "showSkills": true,
+  "showServices": true,
+  "showCredentials": true,
+  "showWriting": true
+}

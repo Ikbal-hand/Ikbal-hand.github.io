@@ -1,0 +1,121 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/cms';
+
+const projects = await getProjects();
+
+const categories = [
+  { id: 'all', label: 'All' },
+  { id: 'saas', label: 'SaaS' },
+  { id: 'web', label: 'Web' },
+  { id: 'mobile', label: 'Mobile & ERP' },
+  { id: 'freelance', label: 'Freelance Project' },
+  { id: 'security', label: 'Security' },
+  { id: 'ml', label: 'ML' },
+];
+---
+
+<Layout title="Projects — Muhamad Ikbal Handini">
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <a
+        href="/"
+        data-i18n="common.backHome"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 transition hover:text-red-600 dark:text-zinc-400 dark:hover:text-red-400"
+      >
+        ← Back to Home
+      </a>
+
+      <div class="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <h1 data-i18n="projects.archiveTitle" class="font-display text-3xl font-bold text-zinc-950 sm:text-4xl dark:text-white">
+            All Projects & Case Studies
+          </h1>
+          <p data-i18n="projects.archiveSub" class="mt-2 text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
+            Complete archive of SaaS platforms, enterprise migrations, mobile apps, and security research.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          {
+            categories.map((cat) => (
+              <button
+                type="button"
+                data-filter-btn={cat.id}
+                class={`rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition ${
+                  cat.id === 'all'
+                    ? 'border-red-500/40 bg-red-500/15 text-red-700 dark:text-red-300'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          projects.map((project) => (
+            <ProjectCard
+              slug={project.slug}
+              title={project.title}
+              tagline={project.tagline}
+              category={project.category}
+              status={project.status}
+              period={project.period}
+              coverImage={project.coverImage}
+              metrics={project.metrics}
+              techStack={project.techStack}
+            />
+          ))
+        }
+      </div>
+
+      <div
+        data-empty-projects
+        data-i18n="projects.empty"
+        class="mt-8 hidden rounded-xl border border-dashed border-zinc-300 bg-white/60 p-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:bg-[#141417]/60 dark:text-zinc-400"
+      >
+        No projects in this category yet — add one anytime via Keystatic CMS.
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  const filterButtons = document.querySelectorAll('[data-filter-btn]');
+  const projectCards = document.querySelectorAll('[data-project-card]');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter-btn');
+      filterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-red-500/40', active);
+        b.classList.toggle('bg-red-500/15', active);
+        b.classList.toggle('text-red-700', active);
+        b.classList.toggle('dark:text-red-300', active);
+        b.classList.toggle('border-zinc-200', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-zinc-600', !active);
+        b.classList.toggle('dark:border-zinc-800', !active);
+        b.classList.toggle('dark:bg-zinc-900', !active);
+        b.classList.toggle('dark:text-zinc-400', !active);
+      });
+      let visibleCount = 0;
+      projectCards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const show = selected === 'all' || cat === selected;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+      const emptyBox = document.querySelector('[data-empty-projects]');
+      if (emptyBox) {
+        emptyBox.classList.toggle('hidden', visibleCount > 0);
+      }
+    });
+  });
+</script>

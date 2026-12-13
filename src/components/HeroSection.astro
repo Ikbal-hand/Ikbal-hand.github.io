@@ -1,0 +1,171 @@
+---
+interface Props {
+  fullName: string;
+  headline: string;
+  tagline: string;
+  avatar?: string | null;
+  availabilityStatus: string;
+  availabilityText: string;
+}
+
+const {
+  fullName,
+  headline,
+  tagline,
+  avatar,
+  availabilityStatus,
+  availabilityText,
+} = Astro.props;
+
+const words = headline.trim().split(/\s+/);
+const primaryWords = words.slice(0, 2).join(' ');
+const secondaryWords = words.slice(2).join(' ');
+
+const dotColor =
+  availabilityStatus === 'busy'
+    ? 'bg-amber-500'
+    : 'bg-[#E11D2E]';
+---
+
+<section
+  class="relative flex min-h-[calc(100svh-4rem)] max-h-[840px] flex-col justify-between overflow-hidden border-b border-zinc-800 bg-[#0D0D0F] text-white"
+>
+  <!-- Ambient studio crimson glow on the right -->
+  <div class="pointer-events-none absolute -top-24 right-0 h-[30rem] w-[30rem] rounded-full bg-[#E11D2E]/12 blur-3xl"></div>
+
+  <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pt-6 pb-4 sm:px-6 sm:pt-8">
+    <!-- Upper Layer: 12-Col PORTIX Stage -->
+    <div class="relative z-10 grid flex-1 items-center gap-4 lg:grid-cols-12">
+      <!-- Left Column: Eyebrow + Condensed Split Headline + Cybersecurity Enthusiast + Availability -->
+      <div class="relative z-20 self-center pb-6 lg:col-span-6 lg:pb-16">
+        <div class="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold tracking-[0.2em] text-zinc-300 uppercase">
+          <span class="h-2 w-2 bg-[#E11D2E]"></span>
+          <span>{fullName}</span>
+        </div>
+
+        <h1 class="mt-5 font-condensed text-5xl leading-[0.9] font-extrabold tracking-tight uppercase sm:text-6xl lg:text-[4.35rem]">
+          <span class="text-white">{primaryWords}</span>
+          {secondaryWords && <span class="text-[#52525B]"> {secondaryWords}</span>}
+        </h1>
+
+        <div class="mt-5 inline-flex items-center gap-2.5 rounded-sm border border-[#E11D2E]/40 bg-[#E11D2E]/10 px-3 py-1.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#E11D2E] uppercase">
+          <span class="h-1.5 w-1.5 bg-[#E11D2E]"></span>
+          <span>{tagline}</span>
+        </div>
+
+        <div class="mt-4 flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+          <span class={`h-2 w-2 rounded-full ${dotColor} animate-pulse`}></span>
+          <span data-i18n="hero.availability">{availabilityText}</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Centered Crimson Orb + Trimmed Portrait Cutout -->
+      <div class="relative flex items-end justify-center lg:col-span-6">
+        <div
+          class="relative mx-auto flex h-[380px] w-[340px] translate-y-4 items-end justify-center sm:h-[460px] sm:w-[420px] lg:h-[520px] lg:w-[460px] lg:translate-y-8"
+        >
+          <!-- Glowing Crimson Orb centered behind portrait -->
+          <div
+            class="pointer-events-none absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#0D0D0F]/20 via-[#991B1B]/90 to-[#E11D2E] shadow-[0_0_120px_rgba(225,29,46,0.34)] sm:h-[370px] sm:w-[370px] lg:h-[420px] lg:w-[420px]"
+          ></div>
+
+          {
+            avatar ? (
+              <img
+                src={avatar}
+                alt={fullName}
+                class="relative z-10 h-[92%] w-auto translate-x-[3%] object-contain object-bottom drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+              />
+            ) : (
+              <div class="relative z-10 flex h-full w-full items-center justify-center font-condensed text-6xl font-extrabold text-white/80">
+                MIH
+              </div>
+            )
+          }
+
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#0D0D0F] to-transparent"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Layer: Giant Condensed Display Name + Overlapping Red Stamp Seal -->
+    <div class="relative z-30 -mt-8 select-none sm:-mt-14 lg:-mt-18">
+      <a
+        href="#contact"
+        aria-label="Hire Me Now"
+        class="group absolute -top-8 left-1/2 z-40 flex h-28 w-28 -translate-x-1/2 -rotate-12 items-center justify-center rounded-full bg-[#0D0D0F]/80 backdrop-blur-[2px] shadow-[0_0_35px_rgba(225,29,46,0.35)] transition duration-300 hover:scale-105 hover:-rotate-3 sm:-top-10 sm:left-[44%] sm:h-32 sm:w-32"
+      >
+        <svg viewBox="0 0 140 140" class="h-full w-full overflow-visible">
+          <defs>
+            <path
+              id="stamp-text-ring"
+              d="M 70, 70 m -48, 0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0"
+            />
+            <filter id="stamp-ink" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+
+          <!-- Outer & inner stamp rings -->
+          <g filter="url(#stamp-ink)" fill="none" stroke="#E11D2E">
+            <circle cx="70" cy="70" r="64" stroke-width="2.75" />
+            <circle cx="70" cy="70" r="58" stroke-width="1.2" stroke-dasharray="3 2.5" />
+            <circle cx="70" cy="70" r="39" stroke-width="1.5" />
+          </g>
+
+          <!-- Circular stamp ring text -->
+          <text
+            fill="#E11D2E"
+            font-size="8.6"
+            font-weight="700"
+            letter-spacing="2.2"
+            font-family="JetBrains Mono, monospace"
+          >
+            <textPath href="#stamp-text-ring" startOffset="50%" text-anchor="middle">
+              ★ OPEN FOR WORK • HIRE ME NOW •
+            </textPath>
+          </text>
+
+          <!-- Center stamped banner -->
+          <line x1="34" y1="54" x2="106" y2="54" stroke="#E11D2E" stroke-width="1.5" />
+          <rect x="31" y="57" width="78" height="24" rx="2" fill="#E11D2E" />
+          <text
+            x="70"
+            y="74"
+            text-anchor="middle"
+            fill="#FFFFFF"
+            font-size="16"
+            font-weight="800"
+            letter-spacing="1.2"
+            font-family="Barlow Condensed, sans-serif"
+          >
+            HIRE ME
+          </text>
+          <line x1="34" y1="84" x2="106" y2="84" stroke="#E11D2E" stroke-width="1.5" />
+
+          <text
+            x="70"
+            y="98"
+            text-anchor="middle"
+            fill="#E11D2E"
+            font-size="7.5"
+            font-weight="700"
+            letter-spacing="1.6"
+            font-family="JetBrains Mono, monospace"
+          >
+            ★ 2026 ↗ ★
+          </text>
+        </svg>
+      </a>
+
+      <div
+        class="font-condensed text-center text-[clamp(3.25rem,12.2vw,9.4rem)] leading-[0.82] font-extrabold tracking-[-0.02em] text-white uppercase"
+      >
+        IKBAL HANDINI
+      </div>
+    </div>
+  </div>
+</section>

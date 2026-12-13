@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, getPostBySlug } from '../../lib/cms';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const post = await getPostBySlug(slug!);
+
+if (!post) {
+  return Astro.redirect('/writing');
+}
+
+const postJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.publishedDate ?? undefined,
+  author: {
+    '@type': 'Person',
+    name: 'Muhamad Ikbal Handini',
+  },
+  keywords: post.tags.join(', '),
+};
+---
+
+<Layout
+  title={`${post.title} — Writing`}
+  description={post.excerpt}
+  ogType="article"
+  publishedTime={post.publishedDate ?? undefined}
+  jsonLd={postJsonLd}
+>
+  <article class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <a
+        href="/writing"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 transition hover:text-red-600 dark:text-zinc-400 dark:hover:text-red-400"
+      >
+        ← Back to Writing
+      </a>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <span class="rounded-md border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 font-semibold text-red-600 dark:text-red-400">
+          {post.category}
+        </span>
+        <span>{post.publishedDate}</span>
+        <span>·</span>
+        <span>{post.readingTime}</span>
+      </div>
+
+      <h1 class="mt-4 font-display text-3xl font-bold text-zinc-950 sm:text-4xl dark:text-white">
+        {post.title}
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
+        {post.excerpt}
+      </p>
+
+      <div class="mt-5 flex flex-wrap gap-1.5">
+        {
+          post.tags.map((tag) => (
+            <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+              #{tag}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="prose-content mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800" set:html={post.html} />
+    </div>
+  </article>
+</Layout>

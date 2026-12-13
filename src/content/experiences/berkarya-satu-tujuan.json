@@ -1,0 +1,25 @@
+{
+  "role": "Full Stack Developer & System Maintenance",
+  "company": "CV. Berkarya Satu Tujuan",
+  "location": "Tasikmalaya, Indonesia",
+  "period": "Jul 2024 – Nov 2026",
+  "employmentType": "Full-time",
+  "current": false,
+  "order": 3,
+  "summary": "Designed and scaled multi-branch ERP/CRM, invoicing, and mobile finance systems across 3 company branches.",
+  "achievements": [
+    "Built an AppSheet invoicing prototype for 3 branches, then executed an end-to-end migration to React.js and Express.js—cutting documentation processing time by 25–30% and finishing 15+ daily invoices per branch by 17:00 instead of 22:00.",
+    "Improved invoice-tracking accuracy by 30% with a scalable database schema ready for future branch expansion.",
+    "Developed a native Android application (Kotlin, Jetpack Compose) for multi-branch finance tracking, PDF report generation, and automated payslip delivery via the WhatsApp API."
+  ],
+  "techStack": [
+    "React.js",
+    "Express.js",
+    "Node.js",
+    "MySQL",
+    "Kotlin",
+    "Jetpack Compose",
+    "AppSheet",
+    "WhatsApp API"
+  ]
+}
