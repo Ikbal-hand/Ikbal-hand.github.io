@@ -53,3 +53,18 @@ Saat ini `keystatic.config.ts` memakai `storage: { kind: 'local' }` agar bisa la
 1. Push project ini ke repository GitHub.
 2. Ubah `storage` di `keystatic.config.ts` menjadi `kind: 'github'` dan isi `repo: 'username/repo'`.
 3. Pasang adapter SSR (`@astrojs/vercel` atau `@astrojs/netlify`), ubah `output: 'server'` di `astro.config.mjs`, dan set environment variables GitHub App Keystatic.
+
+---
+
+## 4. Aplikasi Desktop (`PortfolioStudio.exe`)
+
+Untuk mempermudah update lokal, setup **SSH GitHub**, publish 1-klik, dan integrasi **AI Agent (Gemini 3.6 Flash)**:
+- Jalankan **`PortfolioStudio.exe`** langsung di folder root project (bisa dibuat shortcut ke Desktop).
+- Fitur di dalamnya:
+  - **CMS & Publish**: Start/Stop server lokal Keystatic, lihat perubahan Git, generate pesan commit via AI, verify build, dan 1-klik **Publish to GitHub**.
+  - **SSH & GitHub**: Generate SSH key (`ed25519`), copy public key ke GitHub, test koneksi `git@github.com`, dan ubah remote origin ke SSH.
+  - **AI Agent (Gemini)**: Simpan Gemini API key secara lokal (`.portfolio-studio.local.json`, tidak ikut ter-commit) dan buat draft Artikel / Produk Store / Studi Kasus langsung ke folder `src/content/`.
+- Untuk compile ulang `.exe` dari source (`desktop-app/Program.cs`):
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File desktop-app\build.ps1
+  ```

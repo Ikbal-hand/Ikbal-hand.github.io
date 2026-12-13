@@ -12,6 +12,10 @@ dist/
 .env.*
 !.env.example
 
+# desktop studio local config & compiled exe
+.portfolio-studio.local.json
+PortfolioStudio.exe
+
 # macOS / OS files
 .DS_Store
 Thumbs.db
