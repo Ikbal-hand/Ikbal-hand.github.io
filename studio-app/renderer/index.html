@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; frame-src http://localhost:4321 http://127.0.0.1:4321;"
+    />
+    <title>Ikbal Portfolio Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Titlebar -->
+      <header class="topbar">
+        <div class="brand-area">
+          <img src="../build/icon.png" alt="IH" class="brand-icon" />
+          <span class="brand-name">IKBAL STUDIO</span>
+          <span class="brand-dot"></span>
+          <span id="repo-pill" class="repo-pill" title="Click to choose repository folder">Detecting repo...</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="server-badge" class="status-pill stopped">● STOPPED</span>
+          <button id="btn-pick-repo" class="btn btn-ghost btn-sm" type="button">Select Repo</button>
+        </div>
+      </header>
+
+      <!-- Main Body: Sidebar + Content -->
+      <div class="workspace">
+        <aside class="sidebar">
+          <nav class="nav-list">
+            <button class="nav-item active" data-tab="dashboard" type="button">
+              <span class="nav-num">01</span>
+              <span>CMS &amp; Publish</span>
+            </button>
+            <button class="nav-item" data-tab="cms-embed" type="button">
+              <span class="nav-num">02</span>
+              <span>Keystatic CMS</span>
+            </button>
+            <button class="nav-item" data-tab="ssh" type="button">
+              <span class="nav-num">03</span>
+              <span>SSH &amp; GitHub</span>
+            </button>
+            <button class="nav-item" data-tab="ai" type="button">
+              <span class="nav-num">04</span>
+              <span>AI Agent</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <button id="btn-open-live" class="btn btn-ghost btn-full" type="button">
+              Live Site ↗
+            </button>
+            <button id="btn-open-vscode" class="btn btn-ghost btn-full" type="button">
+              Open VS Code ↗
+            </button>
+            <div id="platform-label" class="platform-meta">Platform: —</div>
+          </div>
+        </aside>
+
+        <main class="content-area">
+          <!-- TAB 1: DASHBOARD & PUBLISH -->
+          <section id="tab-dashboard" class="tab-panel active">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">01 // LOCAL WORKFLOW</div>
+                <h1>CMS Server &amp; GitHub Publisher</h1>
+              </div>
+              <div class="header-btns">
+                <button id="btn-start-server" class="btn btn-red" type="button">Start CMS Server</button>
+                <button id="btn-stop-server" class="btn btn-dark" type="button">Stop Server</button>
+                <button id="btn-open-cms-ext" class="btn btn-dark" type="button">Open CMS in Browser ↗</button>
+                <button id="btn-open-preview" class="btn btn-dark" type="button">Local Preview ↗</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Pending Local Changes</div>
+                  <div id="git-remote-label" class="mono-sub">Remote: —</div>
+                </div>
+                <button id="btn-refresh-git" class="btn btn-dark btn-sm" type="button">Refresh</button>
+              </div>
+              <pre id="git-status-box" class="code-box">Loading git status...</pre>
+
+              <div class="commit-row">
+                <div class="field-grow">
+                  <label class="field-label" for="input-commit-msg">Commit Message</label>
+                  <input
+                    id="input-commit-msg"
+                    type="text"
+                    class="input"
+                    value="chore: update portfolio content"
+                    placeholder="feat: add new project case study..."
+                  />
+                </div>
+                <button id="btn-ai-commit" class="btn btn-dark" type="button">✨ AI Commit Msg</button>
+                <button id="btn-verify-build" class="btn btn-dark" type="button">Verify Build</button>
+              </div>
+
+              <button id="btn-publish" class="btn btn-red btn-lg btn-full" type="button">
+                Publish to GitHub (Add + Commit + Push)
+              </button>
+            </div>
+          </section>
+
+          <!-- TAB 2: EMBEDDED KEYSTATIC CMS -->
+          <section id="tab-cms-embed" class="tab-panel">
+            <div id="cms-offline-state" class="empty-state">
+              <div class="eyebrow">02 // KEYSTATIC STUDIO</div>
+              <h2>Local CMS Server Is Not Running</h2>
+              <p>Start the local Astro + Keystatic server to edit your profile, projects, store products, and blog posts right inside this window.</p>
+              <button id="btn-start-from-cms" class="btn btn-red btn-lg" type="button">
+                Start Local CMS Server
+              </button>
+            </div>
+            <iframe
+              id="cms-iframe"
+              title="Keystatic CMS"
+              class="cms-frame hidden"
+            ></iframe>
+          </section>
+
+          <!-- TAB 3: SSH & GITHUB -->
+          <section id="tab-ssh" class="tab-panel">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">03 // SECURE GIT TRANSPORT</div>
+                <h1>SSH Keys &amp; GitHub Remote</h1>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Portfolio SSH Key (ed25519)</div>
+                  <div id="ssh-status-label" class="mono-sub">Checking ~/.ssh...</div>
+                </div>
+                <div class="btn-group">
+                  <button id="btn-gen-ssh" class="btn btn-red btn-sm" type="button">Generate Key</button>
+                  <button id="btn-copy-ssh" class="btn btn-dark btn-sm" type="button">Copy Public Key</button>
+                  <button id="btn-gh-ssh-page" class="btn btn-dark btn-sm" type="button">GitHub SSH Settings ↗</button>
+                  <button id="btn-test-ssh" class="btn btn-dark btn-sm" type="button">Test Connection</button>
+                </div>
+              </div>
+              <textarea
+                id="txt-ssh-pub"
+                class="textarea mono"
+                rows="3"
+                readonly
+                placeholder="Click 'Generate Key' to create ~/.ssh/id_ed25519_portfolio..."
+              ></textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Switch Repository Remote to SSH</div>
+              <p class="muted-text">
+                Use <code>git@github.com:Ikbal-hand/Ikbal-hand.github.io.git</code> now, or update to <code>ball-hand</code> anytime when migrating accounts.
+              </p>
+              <div class="commit-row">
+                <input
+                  id="input-ssh-remote"
+                  type="text"
+                  class="input mono field-grow"
+                  value="git@github.com:Ikbal-hand/Ikbal-hand.github.io.git"
+                />
+                <button id="btn-set-remote" class="btn btn-red" type="button">Switch Origin to SSH</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: AI AGENT (GEMINI 3.6 FLASH) -->
+          <section id="tab-ai" class="tab-panel">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">04 // GEMINI 3.6 FLASH</div>
+                <h1>AI Content &amp; CMS Draft Agent</h1>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Gemini API Key</div>
+                  <div id="ai-key-status" class="mono-sub">Encrypted locally via OS keyring (DPAPI / libsecret)</div>
+                </div>
+                <button id="btn-get-ai-key" class="btn btn-dark btn-sm" type="button">Get Free API Key ↗</button>
+              </div>
+              <div class="commit-row">
+                <input
+                  id="input-gemini-key"
+                  type="password"
+                  class="input mono field-grow"
+                  placeholder="Paste your Gemini API key..."
+                />
+                <button id="btn-save-ai-key" class="btn btn-red" type="button">Save Key</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="select-collection">Target CMS Collection</label>
+                  <select id="select-collection" class="input">
+                    <option value="posts">Blog Post (src/content/posts)</option>
+                    <option value="catalog">Store Product / Service (src/content/catalog)</option>
+                    <option value="projects">Project Case Study (src/content/projects)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="input-ai-slug">Custom Slug (optional)</label>
+                  <input id="input-ai-slug" type="text" class="input mono" placeholder="auto-generated-from-title" />
+                </div>
+              </div>
+
+              <label class="field-label mt-12" for="txt-ai-prompt">Prompt (Indonesian or English)</label>
+              <textarea
+                id="txt-ai-prompt"
+                class="textarea"
+                rows="4"
+                placeholder="Describe the article, store product/service, or project case study you want to draft..."
+              >Buatkan artikel teknis singkat tentang cara mengamankan API Express.js dari serangan brute-force dan XSS.</textarea>
+
+              <div class="btn-group mt-12">
+                <button id="btn-ai-generate" class="btn btn-red" type="button">✨ Generate &amp; Save Draft to CMS</button>
+                <button id="btn-go-cms" class="btn btn-dark" type="button">Open in Keystatic CMS</button>
+              </div>
+
+              <pre id="ai-preview-box" class="code-box mt-12 hidden"></pre>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Bottom Activity Terminal -->
+      <footer class="terminal-panel">
+        <div class="terminal-head">
+          <span class="eyebrow">ACTIVITY TERMINAL</span>
+          <button id="btn-clear-log" class="btn btn-ghost btn-xs" type="button">Clear</button>
+        </div>
+        <pre id="terminal-log" class="terminal-log"></pre>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

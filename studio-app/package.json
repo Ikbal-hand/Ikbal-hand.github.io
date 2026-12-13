@@ -1,0 +1,52 @@
+{
+  "name": "ikbal-portfolio-studio",
+  "productName": "Ikbal Portfolio Studio",
+  "version": "1.0.0",
+  "description": "Local Keystatic CMS, SSH Git Publisher, and Gemini AI Agent for Muhamad Ikbal Handini's Portfolio",
+  "author": "Muhamad Ikbal Handini",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:win:dir": "electron-builder --win dir",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "dev.ikbal.portfoliostudio",
+    "productName": "Ikbal Portfolio Studio",
+    "copyright": "Copyright © 2026 Muhamad Ikbal Handini",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "renderer/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "dir", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Development",
+      "icon": "build/icon.png"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+name: Build Desktop Studio (Windows & Linux)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            script: dist:win
+            artifact_name: Ikbal-Portfolio-Studio-Windows
+            artifact_path: |
+              studio-app/release/*.exe
+              studio-app/release/win-unpacked/**
+          - os: ubuntu-latest
+            script: dist:linux
+            artifact_name: Ikbal-Portfolio-Studio-Linux
+            artifact_path: |
+              studio-app/release/*.AppImage
+              studio-app/release/*.deb
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: studio-app/package-lock.json
+
+      - name: Install studio-app dependencies
+        working-directory: studio-app
+        run: npm install
+
+      - name: Package desktop app
+        working-directory: studio-app
+        run: npm run ${{ matrix.script }}
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}

@@ -56,15 +56,28 @@ Saat ini `keystatic.config.ts` memakai `storage: { kind: 'local' }` agar bisa la
 
 ---
 
-## 4. Aplikasi Desktop (`PortfolioStudio.exe`)
+## 4. Aplikasi Desktop Electron (`studio-app/`) — Windows & Linux
 
-Untuk mempermudah update lokal, setup **SSH GitHub**, publish 1-klik, dan integrasi **AI Agent (Gemini 3.6 Flash)**:
-- Jalankan **`PortfolioStudio.exe`** langsung di folder root project (bisa dibuat shortcut ke Desktop).
-- Fitur di dalamnya:
-  - **CMS & Publish**: Start/Stop server lokal Keystatic, lihat perubahan Git, generate pesan commit via AI, verify build, dan 1-klik **Publish to GitHub**.
-  - **SSH & GitHub**: Generate SSH key (`ed25519`), copy public key ke GitHub, test koneksi `git@github.com`, dan ubah remote origin ke SSH.
-  - **AI Agent (Gemini)**: Simpan Gemini API key secara lokal (`.portfolio-studio.local.json`, tidak ikut ter-commit) dan buat draft Artikel / Produk Store / Studi Kasus langsung ke folder `src/content/`.
-- Untuk compile ulang `.exe` dari source (`desktop-app/Program.cs`):
+Untuk update konten lokal, setup **SSH GitHub**, publish 1-klik, dan integrasi **AI Agent (Gemini 3.6 Flash)** dengan tampilan modern Hitam & Merah:
+
+### Menjalankan dari Source
+```bash
+cd studio-app
+npm install
+npm start
+```
+
+### Build Installer Windows (`.exe`) & Linux (`.AppImage` / `.deb`)
+- **Windows** (hasil di `studio-app/release/`):
   ```powershell
-  powershell -ExecutionPolicy Bypass -File desktop-app\build.ps1
+  cd studio-app
+  npm.cmd run dist:win
   ```
+- **Linux** (hasil di `studio-app/release/`):
+  ```bash
+  cd studio-app
+  npm run dist:linux
+  ```
+- Tersedia juga workflow GitHub Actions manual di `.github/workflows/build-desktop.yml` (tab **Actions → Build Desktop Studio → Run workflow**) untuk otomatis menghasilkan installer Windows & Linux.
+
+> **Catatan Windows SmartScreen**: Karena aplikasi gratis/indie tanpa sertifikat code-signing EV berbayar, saat pertama kali menjalankan `.exe` baru di Windows mungkin muncul dialog *Windows protected your PC* (klik **More info → Run anyway**). Semua kode sumber terbuka di `studio-app/` dengan `contextIsolation: true`, `sandbox: true`, dan API key terenkripsi lewat OS keyring (`safeStorage`).

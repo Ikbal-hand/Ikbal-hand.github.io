@@ -12,9 +12,10 @@ dist/
 .env.*
 !.env.example
 
-# desktop studio local config & compiled exe
+# desktop studio local config & build artifacts
 .portfolio-studio.local.json
-PortfolioStudio.exe
+studio-app/node_modules/
+studio-app/release/
 
 # macOS / OS files
 .DS_Store
