@@ -11,6 +11,7 @@ order: 3
 period: Jul 2024 – Nov 2026
 role: Full Stack & Android Developer
 client: CV. Berkarya Satu Tujuan
+coverImage: /images/projects/berkarya-erp-suite/coverImage.png
 metrics:
   - value: '17:00'
     label: Down from 22:00 Cutoff
@@ -25,10 +26,9 @@ techStack:
   - MySQL
   - Kotlin
   - Jetpack Compose
-  - WhatsApp API
   - AppSheet
 liveUrl: fronter-sf.tech
-repoUrl: https://github.com/Ikbal-hand
+repoUrl: https://github.com/Ikbal-hand/BST-MAINTENANCE
 ---
 ## Overview
 

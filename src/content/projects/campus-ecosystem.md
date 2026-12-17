@@ -1,6 +1,9 @@
 ---
 title: Integrated Campus Ecosystem & Course Scanner
-tagline: Laravel 11 multi-tenant campus SaaS modernized with Inertia.js, featuring Faculty/Prodi/Room scheduling, automated DPA KRS approval, and per-session QR + selfie attendance verification.
+tagline: >-
+  Laravel 11 multi-tenant campus SaaS modernized with Inertia.js, featuring
+  Faculty/Prodi/Room scheduling, automated DPA KRS approval, and per-session QR
+  + selfie attendance verification.
 category: saas
 status: Completed
 featured: true
@@ -8,6 +11,7 @@ order: 2
 period: Jun 2026 – Sep 2026
 role: Full Stack Developer (University Module)
 client: CV. Kriselin Sacred Venture
+coverImage: /images/projects/campus-ecosystem/coverImage.png
 metrics:
   - value: 3-Devs
     label: Inertia.js Migration
@@ -22,10 +26,8 @@ techStack:
   - React.js
   - Tailwind CSS
   - MySQL
-liveUrl: ""
 repoUrl: https://github.com/Ikbal-hand
 ---
-
 ## Overview
 
 Built as the University Module of a multi-tenant campus SaaS platform, this system unifies academic administration—from Faculty, Study Program, and Room registries to lecture scheduling, Course Plan (KRS) approvals, and classroom attendance.
