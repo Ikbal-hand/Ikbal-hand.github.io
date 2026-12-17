@@ -1,7 +1,7 @@
 {
   "name": "ikbal-portfolio-studio",
   "productName": "Ikbal Portfolio Studio",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Local Keystatic CMS, SSH Git Publisher, and Gemini AI Agent for Muhamad Ikbal Handini's Portfolio",
   "homepage": "https://ikbal-hand.github.io",
   "author": "Muhamad Ikbal Handini <ikbalhand13@gmail.com>",
@@ -28,20 +28,24 @@
       "main.cjs",
       "preload.cjs",
       "renderer/**/*",
-      "build/icon.png"
+      "build/icon.png",
+      "build/icon.ico"
     ],
     "win": {
       "target": [
         { "target": "nsis", "arch": ["x64"] }
       ],
       "icon": "build/icon.ico",
-      "signAndEditExecutable": false
+      "signAndEditExecutable": true
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
     },
     "linux": {
       "target": ["AppImage", "deb"],

@@ -254,7 +254,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 660,
     backgroundColor: '#0D0D0F',
-    icon: path.join(__dirname, 'build', 'icon.png'),
+    icon: path.join(__dirname, 'build', IS_WIN ? 'icon.ico' : 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -302,6 +302,10 @@ function createWindow() {
   });
 
   mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+}
+
+if (IS_WIN) {
+  app.setAppUserModelId('dev.ikbal.portfoliostudio');
 }
 
 app.whenReady().then(() => {
