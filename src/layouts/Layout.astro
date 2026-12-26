@@ -24,7 +24,7 @@ const ogType = Astro.props.ogType ?? 'website';
 const baseUrl = (
   settings.siteUrl ||
   Astro.site?.toString() ||
-  'https://ikbalhandini.vercel.app'
+  'https://ikbal-hand.github.io'
 ).replace(/\/$/, '');
 
 const canonicalUrl = new URL(Astro.url.pathname, baseUrl).toString();
@@ -42,6 +42,7 @@ const resolvedOgImage = new URL(rawOgImage, baseUrl).toString();
     {settings.keywords && <meta name="keywords" content={settings.keywords} />}
     <meta name="author" content={profile.fullName} />
     <meta name="robots" content="index, follow" />
+    <meta name="google-site-verification" content="9KEM0jbkOui5FkKVBj4R9JjGalwWjwxt2oMmWdt0z98" />
     <meta name="theme-color" content="#0D0D0F" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -71,7 +72,7 @@ const resolvedOgImage = new URL(rawOgImage, baseUrl).toString();
     <meta name="twitter:image" content={resolvedOgImage} />
 
     <!-- Discovery -->
-    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link
       rel="alternate"
       type="application/rss+xml"

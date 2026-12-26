@@ -6,7 +6,7 @@ export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (
     settings.siteUrl ||
     site?.toString() ||
-    'https://ikbalhandini.vercel.app'
+    'https://ikbal-hand.github.io'
   ).replace(/\/$/, '');
 
   const body = `User-agent: *
@@ -14,7 +14,7 @@ Allow: /
 Disallow: /keystatic
 Disallow: /api/keystatic
 
-Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${baseUrl}/sitemap-index.xml
 `;
 
   return new Response(body, {
