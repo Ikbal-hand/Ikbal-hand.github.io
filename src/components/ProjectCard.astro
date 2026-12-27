@@ -16,7 +16,6 @@ interface Props {
   coverImage?: string | null;
   metrics: readonly Metric[];
   techStack: readonly string[];
-  featuredWide?: boolean;
 }
 
 const {
@@ -29,7 +28,6 @@ const {
   coverImage,
   metrics,
   techStack,
-  featuredWide = false,
 } = Astro.props;
 
 const statusColors: Record<string, string> = {
@@ -43,23 +41,13 @@ const statusColors: Record<string, string> = {
 <article
   data-project-card
   data-category={category}
-  class={`group relative overflow-hidden rounded-xl border border-zinc-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#E11D2E]/70 hover:shadow-lg hover:shadow-red-600/10 dark:border-zinc-800 dark:bg-[#141417] ${
-    featuredWide ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : 'flex flex-col'
-  }`}
+  class="group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#E11D2E]/70 hover:shadow-lg hover:shadow-red-600/10 dark:border-zinc-800 dark:bg-[#141417]"
 >
-  <a
-    href={`/projects/${slug}`}
-    class={featuredWide ? 'block lg:col-span-6 lg:border-r lg:border-zinc-200 dark:lg:border-zinc-800' : 'block'}
-  >
-    <ProjectVisual
-      coverImage={coverImage}
-      category={category}
-      title={title}
-      fillHeight={featuredWide}
-    />
+  <a href={`/projects/${slug}`} class="block shrink-0 overflow-hidden">
+    <ProjectVisual coverImage={coverImage} category={category} title={title} />
   </a>
 
-  <div class={`flex flex-1 flex-col p-5 sm:p-6 ${featuredWide ? 'lg:col-span-6 lg:justify-between' : ''}`}>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
     <div>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span
@@ -71,33 +59,37 @@ const statusColors: Record<string, string> = {
       </div>
 
       <a href={`/projects/${slug}`} class="group-hover:text-[#E11D2E]">
-        <h3 class="font-display text-lg font-bold text-zinc-900 transition-colors sm:text-xl dark:text-zinc-50">
+        <h3 class="font-display line-clamp-2 min-h-14 text-lg leading-snug font-bold text-zinc-900 transition-colors sm:text-xl dark:text-zinc-50">
           {title}
         </h3>
       </a>
 
-      <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      <p class="mt-2 line-clamp-3 min-h-[4.25rem] text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
         {tagline}
       </p>
     </div>
 
-    <div>
+    <div class="mt-auto pt-4">
       {
-        metrics.length > 0 && (
-          <div class="mt-4 grid grid-cols-3 gap-2 border-y border-zinc-100 py-3 dark:border-zinc-800/80">
+        metrics.length > 0 ? (
+          <div class="grid min-h-[4.75rem] grid-cols-3 content-start gap-2 border-y border-zinc-100 py-3 dark:border-zinc-800/80">
             {metrics.slice(0, 3).map((m) => (
-              <div>
-                <div class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <div class="min-w-0">
+                <div class="font-display truncate text-sm font-bold text-zinc-900 dark:text-zinc-100">
                   {m.value}
                 </div>
-                <div class="text-[11px] text-zinc-500 dark:text-zinc-400">{m.label}</div>
+                <div class="line-clamp-2 min-h-8 text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">
+                  {m.label}
+                </div>
               </div>
             ))}
           </div>
+        ) : (
+          <div class="min-h-[4.75rem] border-y border-zinc-100 py-3 dark:border-zinc-800/80" />
         )
       }
 
-      <div class="mt-4 flex flex-wrap gap-1.5">
+      <div class="mt-4 flex min-h-[3.75rem] flex-wrap content-start gap-1.5">
         {
           techStack.slice(0, 5).map((tech) => (
             <span class="rounded-sm border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-[#0D0D0F] dark:text-zinc-300">

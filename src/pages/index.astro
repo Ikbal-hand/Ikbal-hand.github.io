@@ -161,8 +161,8 @@ const homeJsonLd = {
             </div>
           </div>
 
-          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => (
+          <div class="mt-10 grid auto-rows-fr items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
               <ProjectCard
                 slug={project.slug}
                 title={project.title}
@@ -173,7 +173,6 @@ const homeJsonLd = {
                 coverImage={project.coverImage}
                 metrics={project.metrics}
                 techStack={project.techStack}
-                featuredWide={index === 0}
               />
             ))}
           </div>
